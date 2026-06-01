@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A premium, state-of-the-art interactive image gallery application featuring dynamic search, category filtering, a full-screen lightbox slideshow, and custom image uploading.">
+  <title>Aether | Premium Interactive Gallery</title>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header Section -->
+    <header>
+      <div class="logo-container">
+        <span class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i> AETHER</span>
+      </div>
+      <h1>Visual Exhibition</h1>
+      <p class="subtitle">Experience a curated collection of world-class photography. Filter, search, explore, and add your own visuals seamlessly.</p>
+    </header>
+
+    <!-- Controls Wrapper: Filters, Search, Add Photo -->
+    <section class="controls-wrapper" aria-label="Gallery Controls">
+      <!-- Search Input -->
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search exhibition..." aria-label="Search image by title, description or tag">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <nav class="filters-container" id="filtersContainer" aria-label="Category filter tabs">
+        <button class="filter-btn active" data-filter="all">All Exhibits</button>
+        <button class="filter-btn" data-filter="nature">Nature</button>
+        <button class="filter-btn" data-filter="architecture">Architecture</button>
+        <button class="filter-btn" data-filter="travel">Travel</button>
+        <button class="filter-btn" data-filter="technology">Technology</button>
+      </nav>
+
+      <!-- Add Image Modal Button -->
+      <button class="btn-primary" id="openUploadModalBtn">
+        <i class="fa-solid fa-plus"></i> Upload Exhibit
+      </button>
+    </section>
+
+    <!-- Image Exhibition Grid -->
+    <main class="gallery-grid" id="galleryGrid" aria-label="Exhibition Grid">
+      <!-- Dynamic Javascript Content will be loaded here -->
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 Aether Gallery. Handcrafted for Visual Excellence.</p>
+    </footer>
+  </div>
+
+  <!-- Immersive Lightbox Overlay -->
+  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog">
+    <!-- Slideshow Timer Progress Bar -->
+    <div class="slideshow-progress-bar" id="progressBar"></div>
+
+    <!-- Toolbar controls -->
+    <div class="lightbox-toolbar">
+      <button class="lightbox-btn" id="slideshowBtn" title="Play Slideshow">
+        <i class="fa-solid fa-play"></i>
+      </button>
+      <button class="lightbox-btn" id="zoomBtn" title="Toggle Zoom">
+        <i class="fa-solid fa-magnifying-glass-plus"></i>
+      </button>
+      <button class="lightbox-btn close-btn" id="closeLightboxBtn" title="Close Gallery">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Navigation Chevrons -->
+    <button class="lightbox-nav prev" id="prevBtn" title="Previous Exhibit">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    
+    <div class="lightbox-content-wrapper">
+      <div class="lightbox-img-container" id="lightboxImgContainer">
+        <img id="lightboxImg" src="" alt="">
+      </div>
+    </div>
+
+    <button class="lightbox-nav next" id="nextBtn" title="Next Exhibit">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <!-- Lightbox Footer Meta Details -->
+    <div class="lightbox-footer">
+      <h3 class="lightbox-title" id="lightboxTitle">Exhibit Title</h3>
+      <p class="lightbox-caption" id="lightboxCaption">A fine-art photo capturing deep realism and elegance.</p>
+      <div class="lightbox-counter" id="lightboxCounter">1 of 12</div>
+    </div>
+  </div>
+
+  <!-- Custom Uploader Glassmorphic Modal Dialog -->
+  <div class="modal-overlay" id="uploadModal" aria-modal="true" role="dialog">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h2>Submit New Exhibit</h2>
+        <button class="modal-close" id="closeUploadModalBtn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="uploadForm">
+        <div class="form-group">
+          <label for="imageTitle">Exhibit Title</label>
+          <input type="text" id="imageTitle" required placeholder="e.g. Whispering Pines">
+        </div>
+        <div class="form-group">
+          <label for="imageCategory">Category</label>
+          <select id="imageCategory" required>
+            <option value="nature">Nature</option>
+            <option value="architecture">Architecture</option>
+            <option value="travel">Travel</option>
+            <option value="technology">Technology</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="imageUrl">Photo URL</label>
+          <input type="url" id="imageUrl" required placeholder="https://images.unsplash.com/photo-...">
+          <small style="color: var(--text-muted); font-size: 0.75rem; margin-top: 0.25rem; display: block;">
+            Tip: Use an <a href="https://unsplash.com" target="_blank" style="color: var(--accent-primary);">Unsplash</a> image URL for best high-res results.
+          </small>
+        </div>
+        <div class="form-group">
+          <label for="imageDesc">Brief Story/Description</label>
+          <textarea id="imageDesc" required placeholder="Describe the scene, mood, or context of this photo..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" id="cancelFormBtn">Cancel</button>
+          <button type="submit" class="btn-primary btn-submit">Exhibit Photo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>
